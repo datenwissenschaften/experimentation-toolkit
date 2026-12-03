@@ -46,3 +46,28 @@ class SpendingFunction(StrEnum):
 
     O_BRIEN_FLEMING = "obrien-fleming"
     POCOCK = "pocock"
+
+
+class Direction(StrEnum):
+    """Which direction of a metric counts as an improvement."""
+
+    HIGHER = "higher"
+    LOWER = "lower"
+
+
+class Verdict(StrEnum):
+    """Decision for one metric of an experiment."""
+
+    BETTER = "better"
+    WORSE = "worse"
+    UNCLEAR = "no clear change"
+    TOO_FEW = "not enough data yet"
+    MISMATCH = "sample ratio mismatch"
+
+
+class ExperimentStatus(StrEnum):
+    """Place of an experiment in a portfolio plan."""
+
+    RUNNING = "running"
+    QUEUED = "queued"
+    DECIDED = "decided"

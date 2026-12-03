@@ -9,6 +9,12 @@ from experimentation_toolkit.assignment import (
     switchback_variant,
     unit_interval,
 )
+from experimentation_toolkit.decision import (
+    ExperimentVerdict,
+    MetricEvidence,
+    MetricVerdict,
+    judge_experiment,
+)
 from experimentation_toolkit.diagnostics import check_sample_ratio_mismatch
 from experimentation_toolkit.models import (
     AchievedPowerResult,
@@ -18,8 +24,10 @@ from experimentation_toolkit.models import (
     CorrectionMethod,
     DiagnosticResult,
     DiagnosticStatus,
+    Direction,
     Experiment,
     ExperimentReport,
+    ExperimentStatus,
     MDEType,
     Metric,
     MetricType,
@@ -29,6 +37,7 @@ from experimentation_toolkit.models import (
     SpendingFunction,
     SRMResult,
     Variant,
+    Verdict,
 )
 from experimentation_toolkit.multiple_testing import adjust_p_values
 from experimentation_toolkit.power import proportion_achieved_power, proportion_sample_size
@@ -46,11 +55,16 @@ __all__ = [
     "CorrectionMethod",
     "DiagnosticResult",
     "DiagnosticStatus",
+    "Direction",
     "Experiment",
     "ExperimentReport",
+    "ExperimentStatus",
+    "ExperimentVerdict",
     "MDEType",
     "Metric",
+    "MetricEvidence",
     "MetricType",
+    "MetricVerdict",
     "MultipleTestingResult",
     "ProportionSampleSizeResult",
     "SRMResult",
@@ -58,6 +72,7 @@ __all__ = [
     "SpendingFunction",
     "SwitchbackBlock",
     "Variant",
+    "Verdict",
     "adjust_p_values",
     "alpha_spent",
     "analyze_continuous",
@@ -67,6 +82,7 @@ __all__ = [
     "group_sequential_boundaries",
     "hashed_variant",
     "in_holdout",
+    "judge_experiment",
     "proportion_achieved_power",
     "proportion_sample_size",
     "switchback_block",

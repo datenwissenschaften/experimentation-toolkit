@@ -111,3 +111,21 @@ def test_metric_names_are_unique() -> None:
 def test_the_plan_needs_an_aware_time() -> None:
     with pytest.raises(ValidationError, match="timezone"):
         plan_portfolio([_title_style()], assumptions=ASSUMPTIONS, now=datetime(2026, 12, 3))
+
+
+def test_a_much_faster_metric_takes_over_the_primary() -> None:
+    viewers = CandidateMetric(
+        name="average_viewers",
+        metric_type=MetricType.CONTINUOUS,
+        baseline=Baseline(mean=40.0, standard_deviation=4.0),
+    )
+    since = datetime(2026, 11, 1, tzinfo=UTC)
+    chosen = choose_primary_metric(
+        _title_style(
+            metrics=(CHAT, viewers),
+            primary=PrimaryMetric(metric="chat_messages_per_block", since=since),
+        ),
+        assumptions=ASSUMPTIONS,
+        now=NOW,
+    )
+    assert chosen == PrimaryMetric(metric="average_viewers", since=NOW)

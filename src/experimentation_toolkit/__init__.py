@@ -60,8 +60,10 @@ from experimentation_toolkit.planning import (
 )
 from experimentation_toolkit.power import proportion_achieved_power, proportion_sample_size
 from experimentation_toolkit.sequential import (
+    HarmResult,
     alpha_spent,
     analyze_sequential_continuous,
+    detect_harm,
     group_sequential_boundaries,
 )
 
@@ -83,6 +85,7 @@ __all__ = [
     "ExperimentReport",
     "ExperimentStatus",
     "ExperimentVerdict",
+    "HarmResult",
     "MDEType",
     "Metric",
     "MetricEvidence",
@@ -109,6 +112,7 @@ __all__ = [
     "apportion",
     "check_sample_ratio_mismatch",
     "choose_primary_metric",
+    "detect_harm",
     "group_sequential_boundaries",
     "hashed_variant",
     "in_holdout",

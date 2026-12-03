@@ -40,3 +40,15 @@ def test_more_hours_than_planned_are_rejected() -> None:
     long = list(np.random.default_rng(1203).normal(150.0, 20.0, 80))
     with pytest.raises(ValueError, match="maximum size"):
         _harm(long, Direction.HIGHER)
+
+
+def test_a_plain_string_direction_points_the_test_the_same_way() -> None:
+    lower = list(np.random.default_rng(2027).normal(100.0, 20.0, 24))
+    harm = _harm(lower, "higher")  # type: ignore[arg-type]
+    assert harm.harmed
+    assert harm.monitoring.alternative == "less"
+
+
+def test_an_unknown_direction_is_refused() -> None:
+    with pytest.raises(ValueError, match="sideways"):
+        _harm([150.0, 151.0], "sideways")  # type: ignore[arg-type]

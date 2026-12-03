@@ -22,6 +22,7 @@ from experimentation_toolkit.decision import (
     judge_experiment,
 )
 from experimentation_toolkit.diagnostics import check_sample_ratio_mismatch
+from experimentation_toolkit.explain import Explanation, explain_verdict
 from experimentation_toolkit.models import (
     AchievedPowerResult,
     AlternativeHypothesis,
@@ -85,6 +86,7 @@ __all__ = [
     "ExperimentReport",
     "ExperimentStatus",
     "ExperimentVerdict",
+    "Explanation",
     "HarmResult",
     "MDEType",
     "Metric",
@@ -113,6 +115,7 @@ __all__ = [
     "check_sample_ratio_mismatch",
     "choose_primary_metric",
     "detect_harm",
+    "explain_verdict",
     "group_sequential_boundaries",
     "hashed_variant",
     "in_holdout",

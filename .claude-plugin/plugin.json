@@ -1,0 +1,15 @@
+{
+  "name": "experimentation-toolkit",
+  "version": "0.3.0",
+  "description": "Agent-run A/B loops: agents propose, statistics decide, winners ship.",
+  "license": "MIT",
+  "author": {
+    "name": "datenwissenschaften"
+  },
+  "mcpServers": {
+    "experimentation-toolkit": {
+      "command": "uvx",
+      "args": ["--from", "experimentation-toolkit[agent]==0.3.0", "experimentation-toolkit-mcp"]
+    }
+  }
+}

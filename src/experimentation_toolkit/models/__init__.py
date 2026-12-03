@@ -5,9 +5,12 @@ from experimentation_toolkit.models.enums import (
     AlternativeHypothesis,
     CorrectionMethod,
     DiagnosticStatus,
+    Direction,
+    ExperimentStatus,
     MDEType,
     MetricType,
     SpendingFunction,
+    Verdict,
 )
 from experimentation_toolkit.models.results import (
     AchievedPowerResult,
@@ -29,8 +32,10 @@ __all__ = [
     "CorrectionMethod",
     "DiagnosticResult",
     "DiagnosticStatus",
+    "Direction",
     "Experiment",
     "ExperimentReport",
+    "ExperimentStatus",
     "MDEType",
     "Metric",
     "MetricType",
@@ -41,4 +46,5 @@ __all__ = [
     "SpendingFunction",
     "ToolkitModel",
     "Variant",
+    "Verdict",
 ]

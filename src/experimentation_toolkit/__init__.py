@@ -1,7 +1,28 @@
-"""Statistically explicit tools for classical controlled A/B experiments."""
+"""Typed statistics to plan, judge and explain controlled experiments."""
 
 from experimentation_toolkit.analysis import analyze_continuous, analyze_proportion
+from experimentation_toolkit.assignment import (
+    SwitchbackBlock,
+    hashed_variant,
+    in_holdout,
+    switchback_block,
+    switchback_variant,
+    unit_interval,
+)
+from experimentation_toolkit.bandit import (
+    ArmAllocation,
+    ArmEvidence,
+    apportion,
+    thompson_allocation,
+)
+from experimentation_toolkit.decision import (
+    ExperimentVerdict,
+    MetricEvidence,
+    MetricVerdict,
+    judge_experiment,
+)
 from experimentation_toolkit.diagnostics import check_sample_ratio_mismatch
+from experimentation_toolkit.explain import Explanation, explain_verdict
 from experimentation_toolkit.models import (
     AchievedPowerResult,
     AlternativeHypothesis,
@@ -10,8 +31,10 @@ from experimentation_toolkit.models import (
     CorrectionMethod,
     DiagnosticResult,
     DiagnosticStatus,
+    Direction,
     Experiment,
     ExperimentReport,
+    ExperimentStatus,
     MDEType,
     Metric,
     MetricType,
@@ -21,12 +44,27 @@ from experimentation_toolkit.models import (
     SpendingFunction,
     SRMResult,
     Variant,
+    Verdict,
 )
 from experimentation_toolkit.multiple_testing import adjust_p_values
+from experimentation_toolkit.planning import (
+    Baseline,
+    CandidateMetric,
+    ExperimentCandidate,
+    MetricSizing,
+    PlanAssumptions,
+    PlannedExperiment,
+    PortfolioPlan,
+    PrimaryMetric,
+    choose_primary_metric,
+    plan_portfolio,
+)
 from experimentation_toolkit.power import proportion_achieved_power, proportion_sample_size
 from experimentation_toolkit.sequential import (
+    HarmResult,
     alpha_spent,
     analyze_sequential_continuous,
+    detect_harm,
     group_sequential_boundaries,
 )
 
@@ -34,30 +72,61 @@ __all__ = [
     "AchievedPowerResult",
     "AlternativeHypothesis",
     "AnalysisResult",
+    "ArmAllocation",
+    "ArmEvidence",
+    "Baseline",
+    "CandidateMetric",
     "ConfidenceInterval",
     "CorrectionMethod",
     "DiagnosticResult",
     "DiagnosticStatus",
+    "Direction",
     "Experiment",
+    "ExperimentCandidate",
     "ExperimentReport",
+    "ExperimentStatus",
+    "ExperimentVerdict",
+    "Explanation",
+    "HarmResult",
     "MDEType",
     "Metric",
+    "MetricEvidence",
+    "MetricSizing",
     "MetricType",
+    "MetricVerdict",
     "MultipleTestingResult",
+    "PlanAssumptions",
+    "PlannedExperiment",
+    "PortfolioPlan",
+    "PrimaryMetric",
     "ProportionSampleSizeResult",
     "SRMResult",
     "SequentialTestResult",
     "SpendingFunction",
+    "SwitchbackBlock",
     "Variant",
+    "Verdict",
     "adjust_p_values",
     "alpha_spent",
     "analyze_continuous",
     "analyze_proportion",
     "analyze_sequential_continuous",
+    "apportion",
     "check_sample_ratio_mismatch",
+    "choose_primary_metric",
+    "detect_harm",
+    "explain_verdict",
     "group_sequential_boundaries",
+    "hashed_variant",
+    "in_holdout",
+    "judge_experiment",
+    "plan_portfolio",
     "proportion_achieved_power",
     "proportion_sample_size",
+    "switchback_block",
+    "switchback_variant",
+    "thompson_allocation",
+    "unit_interval",
 ]
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

@@ -1,0 +1,13 @@
+{
+  "name": "experimentation-toolkit",
+  "description": "A marketplace for the experimentation-toolkit plugin.",
+  "owner": {
+    "name": "datenwissenschaften"
+  },
+  "plugins": [
+    {
+      "name": "experimentation-toolkit",
+      "source": "./"
+    }
+  ]
+}

@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pytest
 
+from experimentation_toolkit import __version__
+
 ROOT = Path(__file__).parents[2]
 SKILLS = sorted((ROOT / "skills").glob("*/SKILL.md"))
 
@@ -33,3 +35,10 @@ def test_the_marketplace_lists_the_plugin() -> None:
     marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
     plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
     assert [entry["name"] for entry in marketplace["plugins"]] == [plugin["name"]]
+
+
+def test_the_plugin_runs_the_server_of_its_own_release() -> None:
+    plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
+    server = plugin["mcpServers"]["experimentation-toolkit"]
+    assert plugin["version"] == __version__
+    assert f"experimentation-toolkit[agent]=={__version__}" in server["args"]

@@ -1,4 +1,4 @@
-"""Statistically explicit tools for classical controlled A/B experiments."""
+"""Typed statistics to plan, judge and explain controlled experiments."""
 
 from experimentation_toolkit.analysis import analyze_continuous, analyze_proportion
 from experimentation_toolkit.assignment import (
@@ -129,4 +129,4 @@ __all__ = [
     "unit_interval",
 ]
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

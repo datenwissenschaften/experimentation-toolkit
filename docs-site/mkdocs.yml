@@ -1,0 +1,67 @@
+site_name: experimentation-toolkit
+site_url: https://docs.datenwissenschaften.com/experimentation-toolkit/
+site_description: "Agents propose, statistics decide, winners ship: typed experiment statistics with an MCP agent layer."
+repo_url: https://github.com/datenwissenschaften/experimentation-toolkit
+repo_name: datenwissenschaften/experimentation-toolkit
+copyright: Released under the MIT licence. © 2026 Dr. Franke Datenwissenschaften OÜ
+docs_dir: pages
+site_dir: site
+strict: true
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: lucide/moon
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: lucide/sun
+        name: Light mode
+  features:
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://www.datenwissenschaften.com
+      name: Dr. Franke Datenwissenschaften OÜ
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [../src]
+          options:
+            show_source: false
+            show_root_heading: true
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+            show_if_no_docstring: true
+            show_labels: false
+            filters: ["!^_", "!^validate_"]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - API reference: reference.md
+  - In production at RetroSpeedLab: retrospeedlab.md

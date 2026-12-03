@@ -2,7 +2,7 @@
 
 ![A robot holds up cartridges A and B; the scoreboard crowns A, A ships through the door and B goes to recycling](https://raw.githubusercontent.com/datenwissenschaften/experimentation-toolkit/main/assets/banner.webp)
 
-[![CI](https://github.com/datenwissenschaften/experimentation-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/datenwissenschaften/experimentation-toolkit/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/experimentation-toolkit.svg)](https://pypi.org/project/experimentation-toolkit/) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg) [![Last commit](https://img.shields.io/github/last-commit/datenwissenschaften/experimentation-toolkit)](https://github.com/datenwissenschaften/experimentation-toolkit/commits/main) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Ruff](https://img.shields.io/badge/lint-Ruff-D7FF64.svg) ![mypy](https://img.shields.io/badge/types-mypy-2A6DB2.svg) [![codecov](https://codecov.io/gh/datenwissenschaften/experimentation-toolkit/graph/badge.svg)](https://codecov.io/gh/datenwissenschaften/experimentation-toolkit)
+[![CI](https://github.com/datenwissenschaften/experimentation-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/datenwissenschaften/experimentation-toolkit/actions/workflows/ci.yml) [![Docs](https://github.com/datenwissenschaften/experimentation-toolkit/actions/workflows/docs.yml/badge.svg)](https://docs.datenwissenschaften.com/experimentation-toolkit/) [![PyPI](https://img.shields.io/pypi/v/experimentation-toolkit.svg)](https://pypi.org/project/experimentation-toolkit/) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg) [![Last commit](https://img.shields.io/github/last-commit/datenwissenschaften/experimentation-toolkit)](https://github.com/datenwissenschaften/experimentation-toolkit/commits/main) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Ruff](https://img.shields.io/badge/lint-Ruff-D7FF64.svg) ![mypy](https://img.shields.io/badge/types-mypy-2A6DB2.svg) [![codecov](https://codecov.io/gh/datenwissenschaften/experimentation-toolkit/graph/badge.svg)](https://codecov.io/gh/datenwissenschaften/experimentation-toolkit)
 
 **Agents propose, statistics decide, winners ship.**
 
@@ -12,6 +12,9 @@ and removing the losers before they pile up. experimentation-toolkit is the deci
 that loop: typed, deterministic statistics that plan, judge and explain experiments, an MCP
 server that lets agents use them, and Claude Code skills for every step from challenger to
 merged winner.
+
+Read the [documentation](https://docs.datenwissenschaften.com/experimentation-toolkit/) for a
+guided start, the concepts and the full API reference.
 
 ## In production at RetroSpeedLab
 

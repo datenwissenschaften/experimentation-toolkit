@@ -10,3 +10,4 @@ __pycache__/
 coverage.xml
 dist/
 build/
+docs-site/site/

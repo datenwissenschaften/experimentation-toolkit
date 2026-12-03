@@ -209,6 +209,11 @@ at the first crossing, and the result reports only the looks analyzed. Monitorin
 `alternative="less"` (or `"greater"` for a lower-is-better metric). The procedure is a test; the
 mean difference at a crossing look is biased away from zero and is not reported as an estimate.
 
+`detect_harm` applies this test to a before/after comparison such as a deploy: the observations
+before the change are a fixed control, every observation after it from the second on is a look, and
+the planned maximum after the change fixes the information fractions. The alternative points in the
+harmful direction of the metric.
+
 References:
 
 - K. K. Gordon Lan and David L. DeMets, “Discrete sequential boundaries for clinical trials,”
@@ -218,6 +223,70 @@ References:
 - P. Armitage, C. K. McPherson and B. C. Rowe, “Repeated significance tests on accumulating data,”
   *Journal of the Royal Statistical Society, Series A* 132 (1969), 235–244,
   [doi:10.2307/2343787](https://doi.org/10.2307/2343787).
+
+## Assignment
+
+`hashed_variant` maps a unit to `variants[floor(u * k)]` for `k` variants, where `u` is the
+first eight bytes of the BLAKE2b digest of `"variant|<experiment>|<unit>"` read as a big-endian
+integer and divided by `2^64`. The draw is uniform, stable across machines and releases, and
+independent between experiments. `in_holdout` holds a unit out when the draw of
+`"holdout|<surface>|<unit>"` is below the share. Parts may not contain the separator, so distinct
+inputs never join to the same string.
+
+`switchback_block` numbers fixed-length blocks from the Unix epoch. Consecutive runs of `k` blocks
+form a cycle; `switchback_variant` shows every variant once per cycle, in an order shuffled by a
+Mersenne Twister seeded with `"cycle|<experiment>|<cycle>"`. Balanced cycles spread time-of-day
+and day-of-week effects evenly over the variants. Analyze a switchback experiment per block, the
+unit of assignment, not per viewer or minute.
+
+## Portfolio planning
+
+`plan_portfolio` sizes each experiment on its primary metric for a relative minimum effect `delta`
+at power `1 - beta`. A rate uses the proportion sample size above; a mean `mu` with standard
+deviation `sigma` uses the normal approximation
+
+\[
+n = \left\lceil 2 \left( \frac{(z_{1-\alpha/2} + z_{1-\beta})\, \sigma}{\delta\, |\mu|} \right)^2 \right\rceil,
+\]
+
+raised to the experiment's minimum sample. Experiments of one surface share its alpha. Undecided
+experiments join the running set from the most trafficked down while every member still reaches
+its `n` within the horizon at `alpha / m` for `m` members, a Bonferroni split. If none fits, the
+experiment that decides soonest runs alone at the full alpha. `choose_primary_metric` picks the
+metric with the fewest weeks to `n` and keeps the current one unless another needs fewer than
+`1 / switch_speedup` of its weeks, so the primary metric does not change with noise.
+
+## Decision rule
+
+`judge_experiment` treats an experiment's analysed metrics as one family and adjusts their p-values
+with Bonferroni, Holm or Benjamini-Hochberg. A metric is better or worse only if its adjusted
+p-value is at most alpha and its two-sided confidence interval excludes zero; the direction comes
+from the interval and from whether higher or lower is better. A failed SRM check marks every
+analysed metric as a mismatch, because the arms are no longer comparable. The primary metric names
+the winner, and any guardrail that got worse vetoes a treatment win. The confidence intervals are
+not adjusted for multiplicity.
+
+## Thompson-sampling allocation
+
+`thompson_allocation` models each arm's reward per unit of exposure with a Gamma posterior. Reward
+arrives in clumps of `c = max(1, R / E)`, the average reward per rewarding event across arms, so
+arm `i` with reward `r_i` and exposure `x_i` has the posterior
+
+\[
+\lambda_i \sim \operatorname{Gamma}\!\left(1 + \frac{\bar\lambda x_0 + r_i}{c},\ \frac{x_0 + x_i}{c}\right),
+\]
+
+where `x_0` is the prior exposure at the pooled rate `bar(lambda)` of all arms. An arm's share is
+`f + (1 - k f) p_i`, the floor `f` plus its share of posterior draws in which it had the highest
+rate. The floor keeps every arm explored; a hashed holdout keeps a static control to measure the
+bandit against.
+
+References:
+
+- Daniel J. Russo, Benjamin Van Roy, Abbas Kazerouni, Ian Osband and Zheng Wen, “A Tutorial on
+  Thompson Sampling,” *Foundations and Trends in Machine Learning* 11 (2018), 1–96.
+- Ron Kohavi, Diane Tang and Ya Xu, *Trustworthy Online Controlled Experiments*, Cambridge
+  University Press (2020), chapters 3 and 21.
 
 ## Serialization and numerical policy
 

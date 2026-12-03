@@ -39,6 +39,8 @@ def detect_harm(
     monitoring starts. The one-sided test points in the harmful direction, so a crossing
     means the change made the metric worse; no crossing is not evidence of no harm.
     """
+    # A plain "higher" would never be `Direction.HIGHER` by identity and silently flip the test.
+    direction = Direction(better)
     control, _ = normalize_numeric_sample(before, "before", nonfinite_policy="raise")
     treatment, _ = normalize_numeric_sample(after, "after", nonfinite_policy="raise")
     looks = list(range(_FIRST_LOOK, treatment.size + 1))
@@ -52,7 +54,7 @@ def detect_harm(
         alpha=alpha,
         alternative=(
             AlternativeHypothesis.LESS
-            if better is Direction.HIGHER
+            if direction is Direction.HIGHER
             else AlternativeHypothesis.GREATER
         ),
         spending=spending,

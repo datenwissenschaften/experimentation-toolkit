@@ -9,6 +9,12 @@ from experimentation_toolkit.assignment import (
     switchback_variant,
     unit_interval,
 )
+from experimentation_toolkit.bandit import (
+    ArmAllocation,
+    ArmEvidence,
+    apportion,
+    thompson_allocation,
+)
 from experimentation_toolkit.decision import (
     ExperimentVerdict,
     MetricEvidence,
@@ -63,6 +69,8 @@ __all__ = [
     "AchievedPowerResult",
     "AlternativeHypothesis",
     "AnalysisResult",
+    "ArmAllocation",
+    "ArmEvidence",
     "Baseline",
     "CandidateMetric",
     "ConfidenceInterval",
@@ -98,6 +106,7 @@ __all__ = [
     "analyze_continuous",
     "analyze_proportion",
     "analyze_sequential_continuous",
+    "apportion",
     "check_sample_ratio_mismatch",
     "choose_primary_metric",
     "group_sequential_boundaries",
@@ -109,6 +118,7 @@ __all__ = [
     "proportion_sample_size",
     "switchback_block",
     "switchback_variant",
+    "thompson_allocation",
     "unit_interval",
 ]
 

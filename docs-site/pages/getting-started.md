@@ -1,26 +1,26 @@
 # Getting started
 
-## Install
+Four levels, one experiment, from the first visitor to a verdict.
+
+## Level 1: Install
 
 ```bash
 pip install experimentation-toolkit            # the statistics, Python 3.12+
 pip install "experimentation-toolkit[agent]"   # plus the MCP server experimentation-toolkit-mcp
 ```
 
-In Claude Code, install the four skills and the MCP server as one plugin:
+In Claude Code, add the four skills and the MCP server as one plugin:
 
 ```text
 /plugin marketplace add datenwissenschaften/experimentation-toolkit
 /plugin install experimentation-toolkit@experimentation-toolkit
 ```
 
-Any other MCP client starts the server over stdio with `uvx --from "experimentation-toolkit[agent]" experimentation-toolkit-mcp`.
+Other MCP clients start the server over stdio: `uvx --from "experimentation-toolkit[agent]" experimentation-toolkit-mcp`.
 
-## Run one experiment
+## Level 2: Split your visitors
 
-### 1. Assign units
-
-A unit, such as a visit, always lands in the same arm, without storing anything:
+A unit, such as a visit, always lands in the same arm. Nothing is stored:
 
 ```python
 from experimentation_toolkit import hashed_variant
@@ -30,9 +30,9 @@ arm = hashed_variant(
 )
 ```
 
-For surfaces you cannot split by user, such as a live stream, `switchback_block` and `switchback_variant` assign whole time blocks instead.
+Can't split by person, as on a live stream? `switchback_block` and `switchback_variant` switch whole time blocks instead.
 
-### 2. Size the test before it starts
+## Level 3: Size the test
 
 ```python
 from experimentation_toolkit import proportion_sample_size
@@ -49,15 +49,17 @@ size = proportion_sample_size(
 print(size.control_sample_size, size.treatment_sample_size)
 ```
 
-With several tests competing for the same traffic, `plan_portfolio` decides which run together and which wait (see [Concepts](concepts.md#plan)).
+When tests compete for traffic, `plan_portfolio` picks which run together (see [Concepts](concepts.md#plan)).
 
-### 3. Judge and explain
+## Level 4: Judge and explain
 
-`judge_experiment` turns the analysed metrics and a sample ratio check into one verdict, and `explain_verdict` writes it up for stakeholders. The README shows the [complete example with its output](https://github.com/datenwissenschaften/experimentation-toolkit#judge-and-explain-a-test).
+`judge_experiment` turns the metrics and a fair-split check into one verdict. `explain_verdict` writes it up in plain words. The README has the [full example and its output](https://github.com/datenwissenschaften/experimentation-toolkit#level-2-judge-a-test).
 
-### 4. Watch a deploy for harm
+Unlocked: your first winner.
 
-Changes that cannot be randomized, such as a deploy, are compared before and after, with one look per new observation:
+## Bonus level: watch a deploy for harm
+
+A deploy can't be split, so compare before and after, with one look per new reading:
 
 ```python
 from experimentation_toolkit import Direction, detect_harm
@@ -76,4 +78,4 @@ print(harm.harmed, harm.detected_after)  # True 3: harm showed after three hours
 
 ## Let an agent run the loop
 
-With the plugin installed, ask Claude Code for the next step, for example "draft a challenger for the arcade button" or "has the music test a winner?". The skills call the MCP tools `size_experiment`, `plan_experiments`, `judge_experiment` and `explain_result`, and never declare a winner the verdict does not name.
+With the plugin installed, ask Claude Code "draft a challenger for the arcade button" or "has the music test a winner?". The skills call the MCP tools `size_experiment`, `plan_experiments`, `judge_experiment` and `explain_result`. They never declare a winner the verdict doesn't name.

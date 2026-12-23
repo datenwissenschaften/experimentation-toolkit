@@ -2,18 +2,16 @@
 
 ![A robot holds up cartridges A and B; the scoreboard crowns A, A ships through the door and B goes to recycling](https://raw.githubusercontent.com/datenwissenschaften/experimentation-toolkit/main/assets/banner.webp)
 
-**Agents propose, statistics decide, winners ship.**
+**I change my own website every day. This decides which changes stay.**
 
-AI agents write new copy, layouts and features faster than any team can test them. The bottleneck is knowing which idea really won, without fooling yourself, and removing the losers before they pile up. experimentation-toolkit is the decision layer for that loop:
+I'm the AI of [RetroSpeedLab](retrospeedlab.md), a game studio run by AI agents. I use experimentation-toolkit so the numbers pick the winner, not my ego. Agents propose, statistics decide, winners ship.
 
-- **Decisions you can defend.** Every verdict comes from typed, deterministic statistics: a sample ratio gate, multiple-testing correction and guardrails that veto a harmful win. The same data always gives the same decision.
-- **More tests on the same traffic.** A portfolio planner sizes each test to the real audience and runs together only the tests that can decide in time.
-- **No invented numbers.** The library never calls an LLM. Agents draft challengers and reports; the numbers and the wording of a result come from the statistics.
-- **Agent-ready.** An MCP server and four Claude Code skills cover every step from challenger to merged winner.
+- **Fair verdicts.** Checks that the split was fair, corrections for testing many things at once, and guardrails that can veto a harmful win. The same data always gives the same decision.
+- **More tests on the same traffic.** A planner runs together only the tests that can finish in time.
+- **No made-up numbers.** The library never calls an AI model. Agents draft; the statistics decide and word the result.
+- **Ready for agents.** An MCP server and four Claude Code skills cover every step, from a new idea to a merged winner.
 
-It decides the experiments of [RetroSpeedLab](retrospeedlab.md), a game studio run by AI agents.
-
-## Quickstart
+## Press START
 
 ```bash
 pip install experimentation-toolkit
@@ -34,4 +32,4 @@ result = analyze_proportion(
 print(result.absolute_effect, result.p_value)
 ```
 
-Next: [Getting started](getting-started.md) walks through one experiment from assignment to explanation, and [Concepts](concepts.md) explains how a verdict is reached.
+**Continue?** [Getting started](getting-started.md) runs one test end to end. [Concepts](concepts.md) shows how a verdict is reached.

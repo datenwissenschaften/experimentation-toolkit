@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- `judge_experiment(..., north_star=...)`: the product's goal metric, which every judged experiment must measure. It is the primary metric unless another metric is marked primary; then it is a guardrail, so a win on clicks that costs game plays is vetoed.
 - A documentation site at [docs.datenwissenschaften.com](https://docs.datenwissenschaften.com/experimentation-toolkit/) with a getting-started guide, the concepts, an API reference generated from the code and the RetroSpeedLab case study.
 - This changelog, a security policy and a contributing guide.
 

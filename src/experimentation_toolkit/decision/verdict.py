@@ -28,6 +28,21 @@ def _validate(
         raise ValueError("the SRM check must count exactly the control and treatment arms")
 
 
+def _with_north_star(
+    metrics: Sequence[MetricEvidence], north_star: str | None
+) -> Sequence[MetricEvidence]:
+    if north_star is None:
+        return metrics
+    if north_star not in {metric.name for metric in metrics}:
+        raise ValueError(f"the north star {north_star} must be one of the metrics")
+    if any(metric.primary for metric in metrics):
+        return metrics
+    return [
+        metric.model_copy(update={"primary": True}) if metric.name == north_star else metric
+        for metric in metrics
+    ]
+
+
 def _adjusted(
     metrics: Sequence[MetricEvidence], correction: CorrectionMethod, alpha: float
 ) -> dict[str, float]:
@@ -86,6 +101,7 @@ def judge_experiment(
     srm: SRMResult | None,
     correction: CorrectionMethod | str,
     alpha: float,
+    north_star: str | None = None,
 ) -> ExperimentVerdict:
     """Decide a two-arm experiment from its primary metric and guardrails.
 
@@ -95,7 +111,12 @@ def judge_experiment(
     into a mismatch, because the arms are no longer comparable. The primary metric names
     the winner, and a guardrail that got worse vetoes a treatment win. Pass ``srm=None``
     only for arms that were not randomized, such as before and after a deploy.
+
+    ``north_star`` names the product's goal metric, which must be one of the metrics. It
+    is the primary metric unless another metric is marked primary; then it is a guardrail,
+    so a win that hurts it is vetoed.
     """
+    metrics = _with_north_star(metrics, north_star)
     _validate(control, treatment, metrics, srm)
     correction = CorrectionMethod(correction)
     alpha = validate_probability(alpha, "alpha", open_interval=True)

@@ -29,7 +29,7 @@ Every input and result is an immutable Pydantic model that serializes to JSON, s
 1. **Sample ratio gate.** If the arms' counts fail the chi-square check, every analysed metric becomes a *sample ratio mismatch*: the arms are no longer comparable.
 2. **One corrected family.** The p-values of the primary metric and the guardrails are corrected together with Bonferroni, Holm or Benjamini-Hochberg.
 3. **Better or worse only with evidence.** A metric moves only when its adjusted p-value is at most alpha and its confidence interval excludes zero. An arm below its minimum sample is *not enough data yet*.
-4. **Primary names the winner, guardrails veto.** A treatment win on the primary metric is vetoed by any guardrail that got worse.
+4. **Primary names the winner, guardrails veto.** A treatment win on the primary metric is vetoed by any guardrail that got worse. A `north_star`, the product's goal metric, is the primary metric unless another is marked primary, and a guardrail otherwise.
 
 Rates use a pooled score test with a Newcombe interval, means use Welch's t-test.
 

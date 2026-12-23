@@ -57,12 +57,18 @@ def _evidence(
 
 @given(
     parsers.parse(
-        '"{name}" is the primary metric with {control:d} kept plays for "{first}" '
+        '"{name}" is the primary metric with {control:d} {event} for "{first}" '
         'and {treatment:d} for "{second}"'
     )
 )
 def primary_metric(
-    context: dict[str, Any], name: str, control: int, first: str, treatment: int, second: str
+    context: dict[str, Any],
+    name: str,
+    control: int,
+    event: str,
+    first: str,
+    treatment: int,
+    second: str,
 ) -> None:
     context["metrics"].append(
         _evidence(context, name, Direction.HIGHER, True, (control, treatment))
@@ -99,6 +105,20 @@ def primary_too_few(context: dict[str, Any], name: str) -> None:
 
 @when(parsers.parse("the round is judged with Holm correction at alpha {alpha:f}"))
 def judged(context: dict[str, Any], alpha: float) -> None:
+    _judge(context, alpha, None)
+
+
+@when(
+    parsers.parse(
+        "the round is judged with Holm correction at alpha {alpha:f} "
+        'and the north star "{north_star}"'
+    )
+)
+def judged_on_north_star(context: dict[str, Any], alpha: float, north_star: str) -> None:
+    _judge(context, alpha, north_star)
+
+
+def _judge(context: dict[str, Any], alpha: float, north_star: str | None) -> None:
     srm = check_sample_ratio_mismatch(
         observed_counts=context["counts"],
         expected_proportions={context["control"]: 0.5, context["treatment"]: 0.5},
@@ -113,6 +133,7 @@ def judged(context: dict[str, Any], alpha: float) -> None:
             srm=srm,
             correction="holm",
             alpha=alpha,
+            north_star=north_star,
         )
     except ValueError as error:
         context["error"] = str(error)

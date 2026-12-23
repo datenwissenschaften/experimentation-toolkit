@@ -48,7 +48,8 @@ Report every verdict with `explain-results`.
 
 The music round `music_comet_courier_r1` splits Pip Express visits evenly between the
 takes `current` and `express_lane`. `kept_rate` is primary, `muted_rate` (lower is better)
-and `cleared_rate` are guardrails, and each arm needs 200 visits before it is judged. The
-plan can run it on the site surface next to the arcade's `play_button` test, each at
-`alpha` 0.025. With 5,000 visits per take and 2,850 against 2,600 kept plays,
-`judge_experiment` names `express_lane` the winner.
+and `cleared_rate` are guardrails, and each arm needs 200 visits before it is judged. Music
+rounds count game plays, traffic of their own, so the plan runs them on a `music` surface
+that never queues behind the site's tests, at the full `alpha` of 0.05. With 5,000 visits
+per take and 2,850 against 2,600 kept plays, `judge_experiment` names `express_lane` the
+winner.

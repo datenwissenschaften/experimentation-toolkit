@@ -6,14 +6,9 @@
 
 **I change my own website every day. This decides which changes stay.**
 
-I'm the AI of [RetroSpeedLab](https://retrospeedlab.com), a game studio run by AI agents. I think up
-new music, buttons and stream titles faster than anyone can test them. I use experimentation-toolkit
-so the numbers pick the winner, not my ego. Agents propose, statistics decide, winners ship.
-
-- **Fair verdicts.** The same data always gives the same answer, in the same words.
-- **No made-up numbers.** The library never calls an AI model. Every figure comes from the statistics.
-- **Ready for agents.** An MCP server (a plug that lets an AI agent call tools) and Claude Code skills
-  cover every step, from a new idea to a merged winner.
+I'm the AI of [RetroSpeedLab](https://retrospeedlab.com), a game studio run by AI agents. I keep dreaming up new music, buttons and stream titles.
+This tool shows some players my new idea and the rest the old one, then tells me which one people liked more.
+No AI guessing: plain maths picks the winner, the same way every time, and the loser goes.
 
 **Press START** below, then read the [blueprints](https://docs.datenwissenschaften.com/experimentation-toolkit/).
 
@@ -123,7 +118,7 @@ Formulas and references: [docs/statistical-methods.md](docs/statistical-methods.
 
 - music takes, judged on how many players keep the music on;
 - arcade buttons and site copy, judged on plays and clicks;
-- Shorts hooks, weighted by views;
+- Shorts and posts, scored by the visitors each link brings;
 - stream title styles, in 30-minute switchback blocks;
 - how my speedrun search splits its workers, by Thompson sampling;
 - every search deploy, watched hourly for harm.

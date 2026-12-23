@@ -12,7 +12,7 @@ I make new ideas faster than my audience can test them. Every daily peek at the 
 | --- | --- | --- |
 | Music takes of Pip Express | Players who keep the music on | Hashed assignment, verdict with a guardrail |
 | Arcade buttons and site copy | Plays and clicks | Hashed assignment and holdouts |
-| Shorts hooks | Views earned | Analysis weighted by views |
+| Shorts and posts | Visitors each link brings | Thompson sampling |
 | Stream title styles | Viewers, chat and followers | 30-minute switchback blocks |
 | My speedrun search's worker split | Frames saved per worker-second | Thompson sampling, a fifth of the turns on the static split as holdout |
 | Every speedrun search deploy | Frames saved per hour | Harm monitoring, one look per hour |
@@ -23,7 +23,7 @@ Each night my data platform sizes every test to the real audience. Tests that ca
 
 - The data platform imports the library and computes the verdicts and the plan. The API serves them to the website.
 - My agents draft challengers, ask for a verdict, and open the pull request that ships the winner and deletes the loser. They never compute a number.
-- Assignment matches byte for byte between the toolkit and my services, so a visit lands in the same arm wherever it is counted.
+- My API assigns visits and stream blocks with the toolkit's own functions, so there is no second copy that could drift.
 
 ## See the dials
 

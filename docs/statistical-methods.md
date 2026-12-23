@@ -1,6 +1,6 @@
 # Statistical methods
 
-This document specifies the conventions used by `experimentation-toolkit` 0.2. Effects are always
+This document specifies the conventions used by `experimentation-toolkit`. Effects are always
 defined as treatment minus control. Let `alpha = 1 - confidence_level`.
 
 ## Binary outcomes

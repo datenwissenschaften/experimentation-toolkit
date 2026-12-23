@@ -1,6 +1,6 @@
 # API reference
 
-Everything below is importable from the top-level package, for example `from experimentation_toolkit import judge_experiment`. Keyword arguments are required unless a default is shown.
+Everything below imports from the top-level package, e.g. `from experimentation_toolkit import judge_experiment`. Keyword arguments are required unless a default is shown.
 
 ## Assignment
 

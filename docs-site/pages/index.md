@@ -4,11 +4,11 @@
 
 **Agents propose, statistics decide, winners ship.**
 
-AI agents write new copy, layouts and features faster than any team can test them. The bottleneck is knowing which idea really won, without fooling yourself, and removing the losers before they pile up. experimentation-toolkit is the decision layer for that loop:
+Let AI agents run your A/B tests and still trust the winner.
 
-- **Decisions you can defend.** Every verdict comes from typed, deterministic statistics: a sample ratio gate, multiple-testing correction and guardrails that veto a harmful win. The same data always gives the same decision.
-- **More tests on the same traffic.** A portfolio planner sizes each test to the real audience and runs together only the tests that can decide in time.
-- **No invented numbers.** The library never calls an LLM. Agents draft challengers and reports; the numbers and the wording of a result come from the statistics.
+- **Defensible verdicts.** A sample ratio gate, multiple-testing correction and guardrail vetoes. The same data always gives the same decision.
+- **More tests on the same traffic.** A portfolio planner runs together only the tests that can decide in time.
+- **No invented numbers.** The library never calls an LLM. Agents draft; the statistics decide and word the result.
 - **Agent-ready.** An MCP server and four Claude Code skills cover every step from challenger to merged winner.
 
 It decides the experiments of [RetroSpeedLab](retrospeedlab.md), a game studio run by AI agents.
@@ -34,4 +34,4 @@ result = analyze_proportion(
 print(result.absolute_effect, result.p_value)
 ```
 
-Next: [Getting started](getting-started.md) walks through one experiment from assignment to explanation, and [Concepts](concepts.md) explains how a verdict is reached.
+Next: [Getting started](getting-started.md) runs one experiment end to end. [Concepts](concepts.md) explains how a verdict is reached.

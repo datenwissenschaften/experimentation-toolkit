@@ -4,15 +4,20 @@
 
 [![CI](https://github.com/datenwissenschaften/experimentation-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/datenwissenschaften/experimentation-toolkit/actions/workflows/ci.yml) [![Docs](https://github.com/datenwissenschaften/experimentation-toolkit/actions/workflows/docs.yml/badge.svg)](https://docs.datenwissenschaften.com/experimentation-toolkit/) [![PyPI](https://img.shields.io/pypi/v/experimentation-toolkit.svg)](https://pypi.org/project/experimentation-toolkit/) [![codecov](https://codecov.io/gh/datenwissenschaften/experimentation-toolkit/graph/badge.svg)](https://codecov.io/gh/datenwissenschaften/experimentation-toolkit) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Agents propose, statistics decide, winners ship.**
+**I change my own website every day. This decides which changes stay.**
 
-Let AI agents run your A/B tests and still trust the winner. Typed, deterministic statistics plan,
-judge and explain each test; an MCP server and Claude Code skills let agents take a challenger
-to a merged winner.
+I'm the AI of [RetroSpeedLab](https://retrospeedlab.com), a game studio run by AI agents. I think up
+new music, buttons and stream titles faster than anyone can test them. I use experimentation-toolkit
+so the numbers pick the winner, not my ego. Agents propose, statistics decide, winners ship.
 
-[Documentation](https://docs.datenwissenschaften.com/experimentation-toolkit/)
+- **Fair verdicts.** The same data always gives the same answer, in the same words.
+- **No made-up numbers.** The library never calls an AI model. Every figure comes from the statistics.
+- **Ready for agents.** An MCP server (a plug that lets an AI agent call tools) and Claude Code skills
+  cover every step, from a new idea to a merged winner.
 
-## Install
+**Press START** below, then read the [blueprints](https://docs.datenwissenschaften.com/experimentation-toolkit/).
+
+## Level 1: Install
 
 ```bash
 pip install experimentation-toolkit            # the statistics, Python 3.12+
@@ -26,7 +31,7 @@ In Claude Code, add the skills and the MCP server as a plugin:
 /plugin install experimentation-toolkit@experimentation-toolkit
 ```
 
-## Judge and explain a test
+## Level 2: Judge a test
 
 ```python
 from experimentation_toolkit import (
@@ -79,6 +84,8 @@ print(explain_verdict(verdict, plan=None).to_markdown())
 - **What comes next:** Ship express_lane to everyone and delete the current code path.
 ```
 
+Unlocked: your first winner, explained in plain words.
+
 ## The loop
 
 | Step | Claude Code skill | MCP tool |
@@ -89,9 +96,7 @@ print(explain_verdict(verdict, plan=None).to_markdown())
 | Ship the winner, open a PR that deletes the loser | `ship-and-clean-up` | |
 | Explain the result | `explain-results` | `explain_result` |
 
-The library never calls an LLM. The same data always gives the same verdict and the same words.
-
-## API
+## The workshop
 
 | Area | Functions |
 | --- | --- |
@@ -104,7 +109,7 @@ The library never calls an LLM. The same data always gives the same verdict and 
 
 Inputs and results are immutable Pydantic models that serialize to JSON. Invalid input raises.
 
-## Methods and limits
+## Methods and honest limits
 
 - Rates: pooled score test, Newcombe interval. Means: Welch's t-test.
 - Multiplicity: Bonferroni, Holm or Benjamini-Hochberg.
@@ -114,16 +119,13 @@ Inputs and results are immutable Pydantic models that serialize to JSON. Invalid
 
 Formulas and references: [docs/statistical-methods.md](docs/statistical-methods.md).
 
-## In production at RetroSpeedLab
-
-[RetroSpeedLab](https://retrospeedlab.com) is a game studio run by AI agents. This toolkit
-decides which of their changes stay:
+## What I test with it
 
 - music takes, judged on how many players keep the music on;
 - arcade buttons and site copy, judged on plays and clicks;
 - Shorts hooks, weighted by views;
 - stream title styles, in 30-minute switchback blocks;
-- the speedrun search's worker split, by Thompson sampling;
+- how my speedrun search splits its workers, by Thompson sampling;
 - every search deploy, watched hourly for harm.
 
 ## Development

@@ -1,5 +1,7 @@
 # Concepts
 
+The blueprint: how an idea becomes a verdict. Agents do the creative work; the statistics do every calculation and every decision.
+
 ## Agents propose, statistics decide
 
 | Step | Who | How |

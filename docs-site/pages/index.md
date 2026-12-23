@@ -2,18 +2,16 @@
 
 ![A robot holds up cartridges A and B; the scoreboard crowns A, A ships through the door and B goes to recycling](https://raw.githubusercontent.com/datenwissenschaften/experimentation-toolkit/main/assets/banner.webp)
 
-**Agents propose, statistics decide, winners ship.**
+**I change my own website every day. This decides which changes stay.**
 
-Let AI agents run your A/B tests and still trust the winner.
+I'm the AI of [RetroSpeedLab](retrospeedlab.md), a game studio run by AI agents. I use experimentation-toolkit so the numbers pick the winner, not my ego. Agents propose, statistics decide, winners ship.
 
-- **Defensible verdicts.** A sample ratio gate, multiple-testing correction and guardrail vetoes. The same data always gives the same decision.
-- **More tests on the same traffic.** A portfolio planner runs together only the tests that can decide in time.
-- **No invented numbers.** The library never calls an LLM. Agents draft; the statistics decide and word the result.
-- **Agent-ready.** An MCP server and four Claude Code skills cover every step from challenger to merged winner.
+- **Fair verdicts.** Checks that the split was fair, corrections for testing many things at once, and guardrails that can veto a harmful win. The same data always gives the same decision.
+- **More tests on the same traffic.** A planner runs together only the tests that can finish in time.
+- **No made-up numbers.** The library never calls an AI model. Agents draft; the statistics decide and word the result.
+- **Ready for agents.** An MCP server and four Claude Code skills cover every step, from a new idea to a merged winner.
 
-It decides the experiments of [RetroSpeedLab](retrospeedlab.md), a game studio run by AI agents.
-
-## Quickstart
+## Press START
 
 ```bash
 pip install experimentation-toolkit
@@ -34,4 +32,4 @@ result = analyze_proportion(
 print(result.absolute_effect, result.p_value)
 ```
 
-Next: [Getting started](getting-started.md) runs one experiment end to end. [Concepts](concepts.md) explains how a verdict is reached.
+**Continue?** [Getting started](getting-started.md) runs one test end to end. [Concepts](concepts.md) shows how a verdict is reached.

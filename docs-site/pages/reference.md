@@ -1,5 +1,7 @@
 # API reference
 
+Every part in the workshop, generated from the code.
+
 Everything below imports from the top-level package, e.g. `from experimentation_toolkit import judge_experiment`. Keyword arguments are required unless a default is shown.
 
 ## Assignment

@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
 ### Added
 
 - `judge_experiment(..., north_star=...)`: the product's goal metric, which every judged experiment must measure. It is the primary metric unless another metric is marked primary; then it is a guardrail, so a win on clicks that costs game plays is vetoed.

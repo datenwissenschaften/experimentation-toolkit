@@ -1,6 +1,6 @@
 [project]
 name = "experimentation-toolkit"
-version = "0.4.1"
+version = "0.4.2"
 description = "Agents propose, statistics decide, winners ship: typed experiment statistics with an MCP agent layer"
 readme = "README.md"
 license = "MIT"

@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-24
+
+### Fixed
+
+- The Claude Code plugin starts the released MCP server again; it still pinned 0.3.0. A test keeps the plugin, `__version__` and the package version in step.
+- The README and the docs match the code: how Shorts hooks are scored, where assignment runs and the music round's surface and alpha.
+
 ## [0.4.1] - 2026-12-24
 
 ### Changed

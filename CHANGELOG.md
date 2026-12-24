@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-24
+
+### Changed
+
+- The README and the docs show only what you need to try, use or build on it.
+
 ## [0.4.2] - 2026-12-24
 
 ### Fixed

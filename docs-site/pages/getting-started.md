@@ -53,7 +53,7 @@ When tests compete for traffic, `plan_portfolio` picks which run together (see [
 
 ## Level 4: Judge and explain
 
-`judge_experiment` turns the metrics and a fair-split check into one verdict. `explain_verdict` writes it up in plain words. The README has the [full example and its output](https://github.com/datenwissenschaften/experimentation-toolkit#level-2-judge-a-test).
+`judge_experiment` turns the metrics and a fair-split check into one verdict. `explain_verdict` writes it up in plain words. The README has [an example and its output](https://github.com/datenwissenschaften/experimentation-toolkit#judge-a-test).
 
 Unlocked: your first winner.
 
